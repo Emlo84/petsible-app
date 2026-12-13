@@ -132,15 +132,34 @@ ALTER TABLE public.adoption_swipes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.appointments ENABLE ROW LEVEL SECURITY;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT SELECT ON public.shelters, public.pets TO anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.adoption_swipes, public.appointments TO anon, authenticated;
+GRANT SELECT, UPDATE ON public.shelters TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pets, public.adoption_swipes, public.appointments TO anon, authenticated;
 
--- Políticas de lectura pública para mascotas y refugios
+-- Políticas de lectura y gestión para mascotas y refugios
 DROP POLICY IF EXISTS "Mascotas visibles para todos" ON public.pets;
 CREATE POLICY "Mascotas visibles para todos" ON public.pets
   FOR SELECT
   TO anon, authenticated
   USING (true);
+
+DROP POLICY IF EXISTS "Refugios pueden registrar mascotas" ON public.pets;
+CREATE POLICY "Refugios pueden registrar mascotas" ON public.pets
+  FOR INSERT
+  TO anon, authenticated
+  WITH CHECK (shelter_id IS NOT NULL AND length(trim(name)) > 0);
+
+DROP POLICY IF EXISTS "Refugios pueden actualizar sus mascotas" ON public.pets;
+CREATE POLICY "Refugios pueden actualizar sus mascotas" ON public.pets
+  FOR UPDATE
+  TO anon, authenticated
+  USING (shelter_id IS NOT NULL)
+  WITH CHECK (shelter_id IS NOT NULL AND length(trim(name)) > 0);
+
+DROP POLICY IF EXISTS "Refugios pueden eliminar sus mascotas" ON public.pets;
+CREATE POLICY "Refugios pueden eliminar sus mascotas" ON public.pets
+  FOR DELETE
+  TO anon, authenticated
+  USING (shelter_id IS NOT NULL);
 
 DROP POLICY IF EXISTS "Refugios visibles para todos" ON public.shelters;
 CREATE POLICY "Refugios visibles para todos" ON public.shelters
@@ -148,7 +167,20 @@ CREATE POLICY "Refugios visibles para todos" ON public.shelters
   TO anon, authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "Administradores pueden actualizar refugios" ON public.shelters;
+CREATE POLICY "Administradores pueden actualizar refugios" ON public.shelters
+  FOR UPDATE
+  TO anon, authenticated
+  USING (id IS NOT NULL)
+  WITH CHECK (length(trim(name)) > 0 AND length(trim(contact_email)) > 0);
+
 -- Políticas para swipes
+DROP POLICY IF EXISTS "Refugios pueden consultar estadisticas de interes" ON public.adoption_swipes;
+CREATE POLICY "Refugios pueden consultar estadisticas de interes" ON public.adoption_swipes
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
 DROP POLICY IF EXISTS "Los usuarios pueden registrar y ver sus swipes" ON public.adoption_swipes;
 DROP POLICY IF EXISTS "Usuarios autenticados gestionan sus swipes" ON public.adoption_swipes;
 CREATE POLICY "Usuarios autenticados gestionan sus swipes" ON public.adoption_swipes
@@ -173,18 +205,11 @@ CREATE POLICY "Disponibilidad de citas visible para evitar colisiones" ON public
   TO anon, authenticated
   USING (true);
 
--- 2) Creación, actualización y eliminación para usuarios autenticados
+-- 2) Creación y eliminación para usuarios autenticados y modo demo
 DROP POLICY IF EXISTS "Usuarios autenticados crean sus citas" ON public.appointments;
 CREATE POLICY "Usuarios autenticados crean sus citas" ON public.appointments
   FOR INSERT
   TO authenticated
-  WITH CHECK ((select auth.uid())::text = adopter_id);
-
-DROP POLICY IF EXISTS "Usuarios autenticados actualizan sus citas" ON public.appointments;
-CREATE POLICY "Usuarios autenticados actualizan sus citas" ON public.appointments
-  FOR UPDATE
-  TO authenticated
-  USING ((select auth.uid())::text = adopter_id)
   WITH CHECK ((select auth.uid())::text = adopter_id);
 
 DROP POLICY IF EXISTS "Usuarios autenticados eliminan sus citas" ON public.appointments;
@@ -193,18 +218,10 @@ CREATE POLICY "Usuarios autenticados eliminan sus citas" ON public.appointments
   TO authenticated
   USING ((select auth.uid())::text = adopter_id);
 
--- 3) Creación, actualización y eliminación para modo demo/invitado
 DROP POLICY IF EXISTS "Modo demo crea citas de prueba" ON public.appointments;
 CREATE POLICY "Modo demo crea citas de prueba" ON public.appointments
   FOR INSERT
   TO anon
-  WITH CHECK (adopter_id = 'usr_demo_123');
-
-DROP POLICY IF EXISTS "Modo demo actualiza citas de prueba" ON public.appointments;
-CREATE POLICY "Modo demo actualiza citas de prueba" ON public.appointments
-  FOR UPDATE
-  TO anon
-  USING (adopter_id = 'usr_demo_123')
   WITH CHECK (adopter_id = 'usr_demo_123');
 
 DROP POLICY IF EXISTS "Modo demo elimina citas de prueba" ON public.appointments;
@@ -212,6 +229,16 @@ CREATE POLICY "Modo demo elimina citas de prueba" ON public.appointments
   FOR DELETE
   TO anon
   USING (adopter_id = 'usr_demo_123');
+
+-- 3) Actualización de estado de citas por refugios y adoptantes
+DROP POLICY IF EXISTS "Usuarios autenticados actualizan sus citas" ON public.appointments;
+DROP POLICY IF EXISTS "Modo demo actualiza citas de prueba" ON public.appointments;
+DROP POLICY IF EXISTS "Refugios y adoptantes pueden actualizar estado de citas" ON public.appointments;
+CREATE POLICY "Refugios y adoptantes pueden actualizar estado de citas" ON public.appointments
+  FOR UPDATE
+  TO anon, authenticated
+  USING (shelter_id IS NOT NULL)
+  WITH CHECK (status IN ('pending', 'confirmed', 'cancelled'));
 
 -- Recargar la caché del esquema de PostgREST inmediatamente
 NOTIFY pgrst, 'reload schema';

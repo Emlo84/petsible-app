@@ -1,16 +1,23 @@
 import React from 'react'
+import type { Shelter } from '../../types/pet'
 import { MOCK_SHELTERS } from '../../data/mockData'
 
 interface SheltersModalProps {
   isOpen: boolean
   onClose: () => void
-  onSelectShelter?: (shelterName: string) => void
+  shelters?: Shelter[]
+  onOpenAdminForShelter?: (shelterId: string) => void
 }
 
-export const SheltersModal: React.FC<SheltersModalProps> = ({ isOpen, onClose }) => {
+export const SheltersModal: React.FC<SheltersModalProps> = ({
+  isOpen,
+  onClose,
+  shelters,
+  onOpenAdminForShelter,
+}) => {
   if (!isOpen) return null
 
-  const shelters = Object.values(MOCK_SHELTERS)
+  const shelterList = shelters && shelters.length > 0 ? shelters : Object.values(MOCK_SHELTERS)
 
   return (
     <div
@@ -52,7 +59,7 @@ export const SheltersModal: React.FC<SheltersModalProps> = ({ isOpen, onClose })
 
         {/* Lista de Refugios */}
         <div className="overflow-y-auto space-y-3.5 pr-1 flex-1">
-          {shelters.map((shelter) => (
+          {shelterList.map((shelter) => (
             <div
               key={shelter.id}
               className="p-4 rounded-2xl bg-surface-container-low border border-surface-container hover:border-secondary/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
@@ -78,21 +85,38 @@ export const SheltersModal: React.FC<SheltersModalProps> = ({ isOpen, onClose })
                     <span className="material-symbols-outlined text-sm text-primary">mail</span>
                     {shelter.contactEmail}
                   </span>
-                  <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-sm text-tertiary">call</span>
-                    {shelter.phone}
-                  </span>
+                  {shelter.phone && (
+                    <span className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-sm text-tertiary">call</span>
+                      {shelter.phone}
+                    </span>
+                  )}
                 </div>
               </div>
 
-              <a
-                href="#catalogo-preview"
-                onClick={onClose}
-                className="self-start sm:self-center inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-container px-3 py-1.5 rounded-lg bg-surface border border-surface-container hover:bg-surface-container transition-colors shrink-0"
-              >
-                <span>Ver mascotas</span>
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </a>
+              <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+                {onOpenAdminForShelter && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose()
+                      onOpenAdminForShelter(shelter.id)
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-on-secondary-container bg-secondary-container hover:bg-secondary hover:text-on-secondary px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-sm">admin_panel_settings</span>
+                    <span>Administrar</span>
+                  </button>
+                )}
+                <a
+                  href="#catalogo-preview"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-container px-3 py-1.5 rounded-lg bg-surface border border-surface-container hover:bg-surface-container transition-colors"
+                >
+                  <span>Ver mascotas</span>
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
             </div>
           ))}
         </div>
@@ -115,4 +139,3 @@ export const SheltersModal: React.FC<SheltersModalProps> = ({ isOpen, onClose })
     </div>
   )
 }
-
