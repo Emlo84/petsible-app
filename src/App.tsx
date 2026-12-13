@@ -55,6 +55,7 @@ export default function App() {
     } else {
       setProfile((prev) => ({
         ...prev,
+        id: DEFAULT_USER_PROFILE.id,
         fullName: '',
         email: '',
       }))
@@ -72,6 +73,7 @@ export default function App() {
     setCurrentUser(null)
     setProfile((prev) => ({
       ...prev,
+      id: DEFAULT_USER_PROFILE.id,
       fullName: '',
       email: '',
     }))
