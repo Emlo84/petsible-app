@@ -105,10 +105,21 @@ El proyecto está preparado para desplegarse fácilmente en **[Vercel](https://v
 
 ---
 
+## 📚 Documentación del Proyecto
+
+Toda la documentación académica, funcional y técnica elaborada por el equipo se encuentra organizada en la carpeta [`documentation/`](./documentation/README.md):
+
+1. [**Planificación, Alcance, Riesgos y Presupuesto**](./documentation/01-planificacion-y-alcance.md) *(Calidad de Software — Actividad IV)*
+2. [**Prototipo Funcional e Historias de Usuario (HU-01 a HU-10)**](./documentation/02-prototipo-e-historias-de-usuario.md) *(Proyecto de Software — Actividad IV)*
+3. [**Entrega Final – Manual Técnico**](./documentation/03-manual-tecnico-entrega-final.md) *(Proyecto de Software — Entrega Final)*
+
+---
+
 ## 📁 Estructura del Proyecto
 
 ```text
 petsible-app/
+├── documentation/          # Documentación formal del proyecto (planificación, HUs, manual técnico)
 ├── public/                 # Archivos estáticos públicos
 ├── src/
 │   ├── assets/             # Imágenes y vectores
@@ -118,17 +129,18 @@ petsible-app/
 │   │   ├── catalog/        # Catálogo, tarjetas de mascotas y filtros traducidos
 │   │   ├── home/           # Sección Hero principal
 │   │   ├── layout/         # Barra de navegación (Navbar) y pie de página (Footer)
-│   │   └── shelters/       # Modal informativo de la red de refugios aliados
+│   │   └── shelters/       # Modal de red de refugios y Portal de Administración de Refugios
 │   ├── config/             # Validación y carga de variables de entorno
 │   ├── data/               # Datos mock de refugios, mascotas y perfil base
 │   ├── services/
-│   │   ├── supabase/       # Servicios de autenticación, mascotas y citas
+│   │   ├── supabase/       # Servicios de autenticación, mascotas, refugios y citas
 │   │   └── supabaseClient.ts # Inicialización del cliente Supabase
 │   ├── types/              # Definiciones de tipos TypeScript (pet, user, etc.)
 │   ├── utils/              # Algoritmo de afinidad y utilidades
 │   ├── App.tsx             # Componente raíz de la aplicación
 │   ├── index.css           # Configuración de Tailwind CSS y estilos globales
 │   └── main.tsx            # Punto de entrada de React
+├── supabase/               # Esquema PostgreSQL, seed inicial y políticas RLS (schema.sql)
 ├── .env.example            # Plantilla de variables de entorno
 ├── .gitignore              # Archivos y carpetas excluidos del control de versiones
 ├── vercel.json             # Configuración de redirecciones para Vercel SPA
