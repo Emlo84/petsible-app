@@ -253,3 +253,4 @@ https://calculator.aws/#/estimate?id=d0c46740c4371e09c9023cc9c07716938d593354
 - Departamento Administrativo Nacional de Estadística [DANE]. (2023). *Pulso social y tenencia de animales de compañía en Colombia*. DANE.
 - Instituto Distrital de Protección y Bienestar Animal. (2021). *Informe de gestión y caracterización de poblaciones de animales de compañía en condición de vulnerabilidad en Bogotá*. Alcaldía Mayor de Bogotá.
 - Instituto Distrital de Protección y Bienestar Animal. (s. f.). *Adopción: Adoptar es amar sin condiciones*. Alcaldía Mayor de Bogotá. Recuperado el 3 de octubre de 2026, de https://www.animalesbog.gov.co/atencion-y-servicios-a-la-ciudadania/tramites-y-servicios/adopciones
+

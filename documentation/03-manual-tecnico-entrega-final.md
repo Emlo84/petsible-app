@@ -256,3 +256,4 @@ Finalmente, la formalización de este Manual Técnico asegura la trazabilidad co
 - Supabase. (s. f.-a). *Supabase docs*. https://supabase.com/docs
 - Supabase. (s. f.-b). *Row level security*. Supabase Docs. https://supabase.com/docs/guides/database/postgres/row-level-security
 - Vercel. (s. f.). *Configuring projects with vercel.json*. Vercel Documentation. https://vercel.com/docs/projects/project-configuration
+

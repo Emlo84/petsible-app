@@ -32,3 +32,4 @@ Este apartado reúne la documentación formal elaborada por el equipo de desarro
 - **Tablero de gestión y EDT (Jira):** https://estevanzarkar1.atlassian.net/jira/software/projects/PS/boards/2/backlog
 - **Video de validación y presentación:** https://drive.google.com/file/d/1wazbRUQk0nZ5I24bKO52N7XVnjEVJaJN/view?usp=sharing
 - **Estimación de costos en producción (AWS Pricing Calculator):** https://calculator.aws/#/estimate?id=d0c46740c4371e09c9023cc9c07716938d593354
+

@@ -168,7 +168,8 @@ export const PetCatalog: React.FC<PetCatalogProps> = ({
                   {FILTER_LABELS[userProfile.timeAvailable] || userProfile.timeAvailable}
                 </strong>{' '}
                 &bull;{' '}
-                {userProfile.hasChildren ? 'Con niños' : 'Sin niños'}
+                {userProfile.hasChildren ? 'Con niños' : 'Sin niños'} &bull;{' '}
+                {userProfile.hasOtherPets ? 'Con otras mascotas' : 'Sin otras mascotas'}
               </p>
             </div>
           </div>

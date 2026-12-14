@@ -160,3 +160,4 @@ Los cinco restantes avanzaron bajo un enfoque incremental (Schwaber y Sutherland
 - Sommerville, I. (2011). *Ingeniería de software* (9.ª ed.). Pearson Educación.
 - Supabase. (s. f.-a). *Supabase docs*. Recuperado el 8 de noviembre de 2026, de https://supabase.com/docs
 - Supabase. (s. f.-b). *Row level security*. Supabase Docs. Recuperado el 8 de noviembre de 2026, de https://supabase.com/docs/guides/database/postgres/row-level-security
+

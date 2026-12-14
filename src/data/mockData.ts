@@ -143,9 +143,9 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
   id: 'usr_demo_123',
   fullName: '',
   email: '',
-  housingType: 'apartment_large',
+  housingType: 'house_with_yard',
   hasChildren: false,
   timeAvailable: '2_to_4h',
-  hasOtherPets: true,
+  hasOtherPets: false,
   experienceLevel: 'intermediate',
 }
